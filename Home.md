@@ -2,14 +2,14 @@ Spacetime is a small-and-punchy dateTime library, which hopes to make it easier 
 
 It is based, with love, on [moment-timezone](http://momentjs.com/timezone/).
 
-Something this tricky is going to have bugs :bug:. If you are scheduling heart-surguries, or landing spacecraft, please use a library with more institutional hardening.
+Something this tricky is going to have bugs :bug:. If you are scheduling heart surguries, or landing spacecraft, please use a library with more institutional hardening.
 
 # Considerations:
 
 ### * Historical timezone changes
 Spacetime ignores the fact that timezones change.
 
-Timezone details are political, historically-complex, and certain to change. Spacetime ignores that America/Dawsons_Creek may have had a different timekeeping system in the 1600's, and that it may change timekeeping rules in future centuries or decades. If you need support for historical timezones, we recommend [moment-timezone](http://momentjs.com/timezone/).
+Timezone details are political, historically-complex, and certain to change. Spacetime ignores that `America/Dawsons_Creek` may have had a different timekeeping system in the 1600s, and that it may change timekeeping rules in future centuries or decades. If you need support for historical timezones, we recommend [moment-timezone](http://momentjs.com/timezone/).
 
 ### * International date line
 If you're in London, and you set the timezone to be in Paris, it is intuitive that you travel 1 hour 'to the right'. 
