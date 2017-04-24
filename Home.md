@@ -37,6 +37,9 @@ s.month('february')
 ```
 Likewise, if it's february 29th, and you move to a non-leap year, it becomes feb 28th.
 
+### * locale-insensitivity
+spacetime assumes a gregorian calendar and western number-formatting and numeral system, and english-speaking parsing & formatting. Weeks start on a sunday (day = 0). Spacetime supports all [IANA timezones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), but it does not support local idioms for non-western date-times.
+
 ### * 0-based months
 for better or worse, spacetime copies the javascript spec for 0-based months, but 1-based dates.
 ```js
