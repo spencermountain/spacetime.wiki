@@ -1,61 +1,83 @@
-Spacetime is a small-and-punchy dateTime library, which hopes to make it easier to work with remote timezones in javascript on both client-and-serverside.
+Spacetime is a lightweight datetime library, created with the aim of making it easier to work with remote timezones both in client and server-side JavaScript.
 
-It is based, with love, on [moment-timezone](http://momentjs.com/timezone/).
+It's inspired by the venerable [Moment](http://momentjs.com/) and [Moment Timezone](http://momentjs.com/timezone/).
 
-Something this tricky is going to have bugs :bug:. If you are scheduling heart surguries, or landing spacecraft, please use a library with more institutional hardening.
+Perhaps you've heard that entirely unsubstantiated rumor that working with time can be a bit tricky? Us too, so keep an eye out, as Spacetime may have a bug or two :bug:.
 
-# Considerations:
+If you're scheduling heart surgeries or landing spacecraft, we'd suggest using a library with more institutional hardening.
 
-### * Historical timezone changes
-Spacetime ignores the fact that timezones change.
 
-Timezone details are political, historically-complex, and certain to change. Spacetime ignores that `America/Dawsons_Creek` may have had a different timekeeping system in the 1600s, and that it may change timekeeping rules in future centuries or decades. If you need support for historical timezones, we recommend [moment-timezone](http://momentjs.com/timezone/).
+# Considerations
+### Historical timezone changes
+Timezones are political, historically complex, and over a long enough timescale, certain to change.
 
-### * International date line
-If you're in London, and you set the timezone to be in Paris, it is intuitive that you travel 1 hour 'to the right'. 
+So instead of doing its own long-running historical timezone bookkeeping, Spacetime ignores that `America/Dawson_Creek` may have had a different timekeeping system in the late 19th century.
 
-But if you're in `Pacific/Fiji` (right side of the map), and you goto `Pacific/Midway` (left side of the map), `.goto()` will subtract a tonne of hours, instead of just adding one. The `.goto()` method will never pass the [international date line](https://en.wikipedia.org/wiki/International_Date_Line), because the method will always respect the idea of 'now over-there', instead of some kind of geographical-movement.
+Spacetime assumes that any locales may change timekeeping rules in future years, decades, or centuries, but if what you need is support for past historical timezones, we recommend [Moment Timezone](http://momentjs.com/timezone/).
 
-### * Destructive-changes
-when making changes, some commands are 'greedy' to smaller values, and others are not. For example:
+
+### International date line
+If you're in London, and you set the timezone to be in Paris, it's intuitive that you travel 1 hour 'to the right'. 
+
+But if you're in `Pacific/Fiji` (west of the international date line), and you go to `Pacific/Midway` (east of the international date line), `.goto()` will subtract a ton of hours, instead of just adding one.
+
+The `.goto()` method will never pass the [international date line](https://en.wikipedia.org/wiki/International_Date_Line), because the method will always respect the idea that "now" is still "now" somewhere else.
+
+
+### Destructive-changes
+When making changes, some commands are 'greedy' to smaller values, and others are not. For example:
+
 ```js
 s= spacetime().seconds(5)
 s.year(2025)
-s.seconds()//still 5
+s.seconds() // Still 5
 
-//but this method 0's it out:
+// But this method zeroes it out:
 s.quarter('q2')
-s.seconds()//now 0
+s.seconds() // Now 0
 ```
+
 The destructive methods include `week()`, `quarter()`, `season()`, `time()`.
 
-`month()` and `year()` methods are *sometimes destructive* - 
+However, `month()` and `year()` methods are **sometimes destructive**:
+
 ```js
 s = spacetime('March 30 2016')
 s.month('february')
-// 'February 28th` - there is no Feb 30th
+// 'February 28th` - there is no February 30th
 ```
-Likewise, if it's february 29th, and you move to a non-leap year, it becomes feb 28th.
 
-### * locale-insensitivity
-spacetime assumes a gregorian calendar and western number-formatting and numeral system, and english-speaking parsing & formatting. Weeks start on a sunday (day = 0). Spacetime supports all [IANA timezones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), but it does not support local idioms for non-western date-times.
+Likewise, if it's February 29th, and you move to a non-leap year, it becomes February 28th.
 
-### * 0-based months
-for better or worse, spacetime copies the javascript spec for 0-based months, but 1-based dates.
+
+### Locale insensitivity
+Spacetime assumes a Gregorian calendar, western number-formatting and numeral system, and English-speaking parsing & formatting. Weeks start on Sunday (day = 0).
+
+Spacetime supports all [IANA timezones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), but it does not support local idioms for non-western date-times.
+
+
+### 0-based months
+For better or worse, Spacetime copies the JavaScript spec for 0-based months, but 1-based dates.
+
 ```js
 s = spacetime.now()
-s.month(0) //january
-s.date(1)  //1st
+s.month(0) // January
+s.date(1) // 1st
 ```
-the only exception is in handling ISO-formatted inputs and outputs:
+
+The only exception is in handling ISO-formatted inputs and outputs:
+
 ```js
 s = spacetime('2016/01/01')
 s.monthName() // 'january'
 s.month() // 0
-s.format('iso-short') //2016-01-01
+s.format('iso-short') // 2016-01-01
 ```
-keep on your toes! Missing this is (understandably) very common.
 
-### * Browser-sensitivities
-spacetime doesn't depend on, but works better with the [Internationalization API](http://caniuse.com/#feat=internationalization), which has high-support now among browsers.
-If you run spacetime on a browser without `Intl`, it will try to guess the timezone based on `Date().getTimezoneOffset()` - which has been around forever.
+Keep on your toes! Missing this is (understandably) very common.
+
+
+### Browser sensitivities
+Spacetime doesn't depend on, but works better with the [Internationalization API](http://caniuse.com/#feat=internationalization), which has high-support now among browsers.
+
+If you run Spacetime on a browser without `Intl`, it will try to guess your timezone based on `Date().getTimezoneOffset()` -- which has been around forever.
