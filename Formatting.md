@@ -20,10 +20,12 @@ Spacetime supports very flexible, human-oriented formats over the classic Unix f
 * 'date-ordinal'  - '5th'
 * 'month'  -     'January'
 * 'month-short'  - 'Jan'
+* 'iso-month'  - '03' (1-based)
 * 'time'  -      '4:59pm'
 * 'time-24h'  -  '16:59'
 * 'year'  -      '2018'
 * 'year-short'  - "\'18"
+* 'iso-year' -   '0098'
 * 'numeric-us'  - '01/05/2018'
 * 'numeric-uk'  - '05/01/2018'
 * 'numeric-cn'  - '2018/01/05'
