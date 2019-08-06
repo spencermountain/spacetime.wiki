@@ -16,36 +16,50 @@ Spacetime supports very flexible, human-oriented formats over the classic Unix f
 ```coffee
 * 'day'  -       'Friday'
 * 'day-short'  - 'Fri'
+* 'day-number'  - 5
+* 'day-number-pad'  - '05'
 * 'date'  -      '5'
 * 'date-ordinal'  - '5th'
+* 'date-pad'  -      '05'
+
 * 'month'  -     'January'
+* 'month-number'  -  1
+* 'month-number-pad'  - '01'
 * 'month-short'  - 'Jan'
 * 'iso-month'  - '03' (1-based)
-* 'time'  -      '4:59pm'
-* 'time-24h'  -  '16:59'
+
 * 'year'  -      '2018'
 * 'year-short'  - "\'18"
 * 'iso-year' -   '0098'
+
+* 'time'  -      '4:59pm'
+* 'time-24'  -  '16:59'
+
+* 'hour'
+* 'hour-pad'
+* 'hour-24'
+* 'hour-24-pad'
+
+* 'minute'
+* 'minute-pad'
+* 'second'
+* 'second-pad'
+
+* 'ampm'
+* 'quarter'
+* 'season'
+* 'era'
+* 'timezone'
+* 'offset'
+
 * 'numeric-us'  - '01/05/2018'
 * 'numeric-uk'  - '05/01/2018'
 * 'numeric-cn'  - '2018/01/05'
+
 * 'iso'  -        '2018-01-05T16:59:33:152Z'
 * 'iso-short'  -  '2018-01-05'
 * 'iso-utc'  -    '2018-01-05T14:59:33.152Z'
 * 'nice'  -       'January 5th, 4:59pm'
 * 'nice-day'  -   'Friday January 5th, 4:59pm'
 * 'nice-short'  - 'Jan 5th, 4:59pm'
-* 'full'  -       'Friday January 5th, 2018'
-* 'full-short'  - 'Fri Jan 5th, 2018'
-* 'ordinal'  -    '5th'
-* 'date-short'  - '5'
-* 'time-12h'  -   '4:59pm'
-* 'time-h12'  -   '4:59pm'
-* 'time-h24'  -   '16:59'
-* 'numeric'  -    '01/05/2018'
-* 'mdy'  -        '01/05/2018'
-* 'dmy'  -        '05/01/2018'
-* 'ymd'  -        '2018/01/05'
-* 'little-endian'  - '05/01/2018'
-* 'big-endian'  - '2018/01/05'
 ```
