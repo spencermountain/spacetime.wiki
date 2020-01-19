@@ -1,6 +1,4 @@
-Spacetime allows for fast rendering of dates and times in a bunch of formats. You can see all of them by calling `.format()` without a parameter.
-
-Otherwise, you can pass in your desired formatting like so: 
+Spacetime allows for fast rendering of dates and times in a bunch of formats you can pass in your desired formatting like so: 
 
 ```js
 s.format('day-short')
@@ -9,7 +7,14 @@ s.format('date-ordinal')
 // '26th'
 ```
 
-Spacetime supports very flexible, human-oriented formats over the classic Unix formatting style (i.e. `'ddd hA'`).
+if you want to combine different pieces of information, you can use this syntax:
+```js
+s.format('{day-short} {date-ordinal}')
+// 'Sat 26th'
+```
+---
+
+Spacetime also supports very flexible, human-oriented formats over the classic Unix formatting style (i.e. `'ddd hA'`).
 
 ### Methods
 
