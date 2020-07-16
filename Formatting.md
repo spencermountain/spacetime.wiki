@@ -22,16 +22,18 @@ Spacetime also supports very flexible, human-oriented formats over the classic U
 * 'day'  -       'Friday'
 * 'day-short'  - 'Fri'
 * 'day-number'  - 5
-* 'day-number-pad'  - '05'
+* 'day-pad'  - '05'
+
 * 'date'  -      '5'
 * 'date-ordinal'  - '5th'
 * 'date-pad'  -      '05'
 
 * 'month'  -     'January'
-* 'month-number'  -  1
-* 'month-number-pad'  - '01'
 * 'month-short'  - 'Jan'
-* 'iso-month'  - '03' (1-based)
+* 'month-number'  -  0
+* 'month-pad'  - '00'
+* 'month-ordinal' - '0th'
+* 'iso-month'  - '01' (1-based)
 
 * 'year'  -      '2018'
 * 'year-short'  - "\'18"
@@ -40,31 +42,36 @@ Spacetime also supports very flexible, human-oriented formats over the classic U
 * 'time'  -      '4:59pm'
 * 'time-24'  -  '16:59'
 
-* 'hour'
-* 'hour-pad'
-* 'hour-24'
-* 'hour-24-pad'
+* 'hour'  - '4'
+* 'hour-pad'  - '04'
+* 'hour-24'  - '4'
+* 'hour-24-pad' - '04'
 
-* 'minute'
-* 'minute-pad'
-* 'second'
-* 'second-pad'
+* 'minute'  - '59'
+* 'minute-pad'  - '59'
 
-* 'ampm'
-* 'quarter'
-* 'season'
-* 'era'
-* 'timezone'
-* 'offset'
+* 'second'  - '0'
+* 'second-pad' - '00'
+
+* 'ampm'  - 'am'
+* 'quarter'  - 'Q2'
+* 'season'  - 'spring' 
+* 'era' - 'AD'
+* 'timezone'  - 'America/Toronto'
+* 'offset' - '-04:00'
 
 * 'numeric-us'  - '01/05/2018'
 * 'numeric-uk'  - '05/01/2018'
 * 'numeric-cn'  - '2018/01/05'
+* 'mm/dd'  - '04/04'
 
 * 'iso'  -        '2018-01-05T16:59:33:152Z'
 * 'iso-short'  -  '2018-01-05'
 * 'iso-utc'  -    '2018-01-05T14:59:33.152Z'
+
+i made these ones up
 * 'nice'  -       'January 5th, 4:59pm'
 * 'nice-day'  -   'Friday January 5th, 4:59pm'
 * 'nice-short'  - 'Jan 5th, 4:59pm'
+* 'nice-full' - 'tuesday April 4th, 4:00am'
 ```
