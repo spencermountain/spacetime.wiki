@@ -71,6 +71,7 @@ The only exception is in handling ISO-formatted inputs and outputs:
 s = spacetime('2016/01/01')
 s.monthName() // 'january'
 s.month() // 0
+s.format('iso-month') // '01'
 s.format('iso-short') // 2016-01-01
 ```
 
