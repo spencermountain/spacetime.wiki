@@ -1,3 +1,15 @@
+Spacetime publishes typescript types, which should 'just work' with most setups.
+
+make sure to add this to your `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "esModuleInterop": true
+  }
+}
+```
+
 
 ```typescript
 import spacetime from 'spacetime';
