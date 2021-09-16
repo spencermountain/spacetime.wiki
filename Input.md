@@ -33,3 +33,12 @@ Please note: to stay consistent with the JavaScript spec, JavaScript inputs use 
 Array, and Object-based inputs use 0-based months, due to the assumption that they are used dynamically in software.
 
 Like always, dates of the month are 1-based, in every condition.
+
+
+Lastly, spacetime objects can be used as input, which is a nice-helper sometimes:
+```js
+let a = spacetime.now()
+let b = spacetime(a)
+a.isSame(b, 'minute') 
+//true
+```
