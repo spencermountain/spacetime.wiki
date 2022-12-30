@@ -54,6 +54,7 @@ Spacetime also supports very flexible, human-oriented formats over the classic U
 * 'second-pad' - '00'
 
 * 'ampm'  - 'am'
+* 'AMPM'  - 'AM'
 * 'quarter'  - 'Q2'
 * 'season'  - 'spring' 
 * 'era' - 'AD'
